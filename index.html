@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio 5 Minutos - Contas Contábeis</title>
+<style>
+:root{
+  --azul:#0f2f5f;
+  --azul2:#123e7c;
+  --verde:#16a34a;
+  --vermelho:#dc2626;
+  --amarelo:#facc15;
+  --claro:#f4f8ff;
+  --branco:#ffffff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#071b38,#123e7c);
+  color:#111827;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:14px;
+}
+.app{
+  width:100%;
+  max-width:430px;
+  min-height:92vh;
+  background:var(--claro);
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:0 18px 45px rgba(0,0,0,.35);
+  border:4px solid #ffffff;
+  display:flex;
+  flex-direction:column;
+}
+header{
+  background:var(--azul);
+  color:white;
+  text-align:center;
+  padding:18px 12px 14px;
+}
+header h1{
+  margin:0;
+  font-size:22px;
+  line-height:1.2;
+}
+header p{
+  margin:6px 0 0;
+  font-size:14px;
+  opacity:.95;
+}
+.info{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  padding:12px;
+  background:#dbeafe;
+}
+.box{
+  background:white;
+  border-radius:16px;
+  padding:10px 6px;
+  text-align:center;
+  font-weight:bold;
+  color:var(--azul);
+  box-shadow:0 3px 8px rgba(0,0,0,.08);
+}
+.box span{display:block;font-size:21px;margin-top:4px;color:#111827}
+.progress{
+  height:12px;
+  background:#cbd5e1;
+  margin:0 14px;
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress div{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);
+  transition:.3s;
+}
+main{
+  flex:1;
+  padding:18px 16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.card{
+  background:white;
+  border-radius:24px;
+  padding:22px 16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.10);
+  border:3px solid #bfdbfe;
+  text-align:center;
+}
+.badge{
+  display:inline-block;
+  background:#dbeafe;
+  color:var(--azul);
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:bold;
+  margin-bottom:14px;
+}
+.question{
+  font-size:24px;
+  line-height:1.25;
+  font-weight:900;
+  color:#0f172a;
+  margin:8px 0 18px;
+}
+.options{
+  display:grid;
+  gap:11px;
+}
+button{
+  border:none;
+  cursor:pointer;
+  font-weight:900;
+  border-radius:18px;
+  transition:.15s;
+}
+.option{
+  background:#eff6ff;
+  color:#0f172a;
+  border:2px solid #93c5fd;
+  padding:14px 10px;
+  font-size:18px;
+  text-align:left;
+}
+.option:active{transform:scale(.98)}
+.option.correct{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.option.wrong{background:#fee2e2;border-color:#ef4444;color:#7f1d1d}
+.feedback{
+  margin-top:14px;
+  font-size:18px;
+  font-weight:bold;
+  min-height:26px;
+}
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:14px;
+  background:#e0ecff;
+}
+.ctrl{
+  background:var(--azul2);
+  color:white;
+  padding:14px 10px;
+  font-size:17px;
+}
+.ctrl.restart{background:#7f1d1d}
+.startScreen,.endScreen{text-align:center}
+.startScreen h2,.endScreen h2{
+  font-size:30px;
+  color:var(--azul);
+  margin:0 0 12px;
+}
+.startScreen p,.endScreen p{
+  font-size:19px;
+  line-height:1.35;
+}
+.startBtn{
+  background:linear-gradient(90deg,#16a34a,#22c55e);
+  color:white;
+  width:100%;
+  padding:18px;
+  font-size:23px;
+  margin-top:16px;
+  box-shadow:0 8px 16px rgba(22,163,74,.35);
+}
+.medal{
+  font-size:54px;
+  margin:12px 0;
+}
+.hidden{display:none!important}
+footer{
+  background:#071b38;
+  color:white;
+  text-align:center;
+  font-size:13px;
+  padding:10px 6px;
+}
+@media print{
+ body{background:white;padding:0}
+ .app{box-shadow:none;border:none;max-width:100%;border-radius:0}
+ .controls,.startBtn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🏃‍♂️ DESAFIO 5 MINUTOS</h1>
+    <p>Contas Contábeis • Ativo, Passivo, PL, Receita e Despesa</p>
+  </header>
+
+  <section class="info">
+    <div class="box">⏱️ Tempo<span id="time">05:00</span></div>
+    <div class="box">✅ Acertos<span id="score">0</span></div>
+    <div class="box">📌 Questão<span id="qnum">0/20</span></div>
+  </section>
+  <div class="progress"><div id="bar"></div></div>
+
+  <main>
+    <section id="startScreen" class="card startScreen">
+      <h2>🎮 Pronto para jogar?</h2>
+      <p>Você terá <b>5 minutos</b> para classificar <b>20 contas contábeis</b>.</p>
+      <p>Responda rápido e tente conquistar a medalha de ouro!</p>
+      <button class="startBtn" onclick="startGame()">🚀 COMEÇAR DESAFIO</button>
+    </section>
+
+    <section id="gameScreen" class="card hidden">
+      <div class="badge" id="theme">Conta Contábil</div>
+      <div class="question" id="question">Pergunta</div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+    </section>
+
+    <section id="endScreen" class="card endScreen hidden">
+      <h2>🏁 Resultado Final</h2>
+      <div class="medal" id="medal">🏅</div>
+      <p id="resultText"></p>
+      <button class="startBtn" onclick="restartGame()">🔁 JOGAR NOVAMENTE</button>
+    </section>
+  </main>
+
+  <section class="controls">
+    <button class="ctrl" onclick="nextQuestion()">➡️ Pular</button>
+    <button class="ctrl restart" onclick="restartGame()">🔄 Reiniciar</button>
+  </section>
+
+  <footer>Curso de Contabilidade Professor Moreira • WhatsApp (61) 98532-3574</footer>
+</div>
+
+<script>
+const questions = [
+ {q:'Caixa pertence a qual grupo?', a:'Ativo', ops:['Ativo','Passivo','Patrimônio Líquido','Despesa']},
+ {q:'Fornecedores pertence a qual grupo?', a:'Passivo', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Capital Social pertence a qual grupo?', a:'Patrimônio Líquido', ops:['Ativo','Passivo','Patrimônio Líquido','Receita']},
+ {q:'Receita de Vendas pertence a qual grupo?', a:'Receita', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Salários do setor administrativo são:', a:'Despesa', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Bancos Conta Movimento pertence a:', a:'Ativo', ops:['Ativo','Passivo','PL','Receita']},
+ {q:'Duplicatas a Receber pertence a:', a:'Ativo', ops:['Ativo','Passivo','Despesa','Receita']},
+ {q:'Empréstimos a Pagar pertence a:', a:'Passivo', ops:['Ativo','Passivo','PL','Receita']},
+ {q:'Reserva Legal pertence a:', a:'Patrimônio Líquido', ops:['Ativo','Passivo','Patrimônio Líquido','Despesa']},
+ {q:'Aluguel Pago é classificado como:', a:'Despesa', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Estoque de Mercadorias pertence a:', a:'Ativo', ops:['Ativo','Passivo','PL','Receita']},
+ {q:'Impostos a Recolher pertence a:', a:'Passivo', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Lucros Acumulados pertence a:', a:'Patrimônio Líquido', ops:['Ativo','Passivo','Patrimônio Líquido','Despesa']},
+ {q:'Receita de Juros pertence a:', a:'Receita', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Despesa com Energia pertence a:', a:'Despesa', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Máquinas e Equipamentos pertence a:', a:'Ativo', ops:['Ativo','Passivo','PL','Despesa']},
+ {q:'Financiamentos a Pagar pertence a:', a:'Passivo', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Prejuízos Acumulados reduzem qual grupo?', a:'Patrimônio Líquido', ops:['Ativo','Passivo','Patrimônio Líquido','Receita']},
+ {q:'CMV — Custo das Mercadorias Vendidas é:', a:'Despesa', ops:['Ativo','Passivo','Receita','Despesa']},
+ {q:'Adiantamento a Fornecedores pertence a:', a:'Ativo', ops:['Ativo','Passivo','PL','Receita']}
+];
+
+let index = 0, score = 0, totalTime = 300, timer = null, answered = false;
+
+function shuffle(arr){ return arr.sort(() => Math.random() - 0.5); }
+
+function startGame(){
+ document.getElementById('startScreen').classList.add('hidden');
+ document.getElementById('endScreen').classList.add('hidden');
+ document.getElementById('gameScreen').classList.remove('hidden');
+ index = 0; score = 0; totalTime = 300; answered = false;
+ shuffle(questions);
+ updateInfo();
+ showQuestion();
+ clearInterval(timer);
+ timer = setInterval(countdown,1000);
+}
+
+function countdown(){
+ totalTime--;
+ updateInfo();
+ if(totalTime <= 0) finishGame();
+}
+
+function updateInfo(){
+ let m = Math.floor(totalTime/60).toString().padStart(2,'0');
+ let s = (totalTime%60).toString().padStart(2,'0');
+ document.getElementById('time').textContent = `${m}:${s}`;
+ document.getElementById('score').textContent = score;
+ document.getElementById('qnum').textContent = `${Math.min(index+1,questions.length)}/${questions.length}`;
+ document.getElementById('bar').style.width = `${(index/questions.length)*100}%`;
+}
+
+function showQuestion(){
+ if(index >= questions.length){ finishGame(); return; }
+ answered = false;
+ const item = questions[index];
+ document.getElementById('theme').textContent = `Questão ${index+1} de ${questions.length}`;
+ document.getElementById('question').textContent = item.q;
+ document.getElementById('feedback').textContent = '';
+ const ops = shuffle([...item.ops]);
+ const area = document.getElementById('options');
+ area.innerHTML = '';
+ ops.forEach(op=>{
+   const btn = document.createElement('button');
+   btn.className = 'option';
+   btn.textContent = op;
+   btn.onclick = ()=>answer(btn, op, item.a);
+   area.appendChild(btn);
+ });
+ updateInfo();
+}
+
+function answer(btn, selected, correct){
+ if(answered) return;
+ answered = true;
+ const all = document.querySelectorAll('.option');
+ all.forEach(b=>{
+   if(b.textContent === correct) b.classList.add('correct');
+ });
+ if(selected === correct){
+   score++;
+   document.getElementById('feedback').textContent = '✅ Muito bem! Conta classificada corretamente.';
+ }else{
+   btn.classList.add('wrong');
+   document.getElementById('feedback').textContent = `❌ Atenção! Resposta correta: ${correct}.`;
+ }
+ updateInfo();
+ setTimeout(nextQuestion,900);
+}
+
+function nextQuestion(){
+ if(document.getElementById('gameScreen').classList.contains('hidden')) return;
+ index++;
+ showQuestion();
+}
+
+function finishGame(){
+ clearInterval(timer);
+ document.getElementById('gameScreen').classList.add('hidden');
+ document.getElementById('startScreen').classList.add('hidden');
+ document.getElementById('endScreen').classList.remove('hidden');
+ document.getElementById('bar').style.width = '100%';
+ let medal='🏅', title='Continue treinando!';
+ if(score >= 18){ medal='🥇'; title='Ouro Contábil! Excelente!'; }
+ else if(score >= 15){ medal='🥈'; title='Prata Contábil! Muito bom!'; }
+ else if(score >= 12){ medal='🥉'; title='Bronze Contábil! Bom desempenho!'; }
+ else { medal='📚'; title='Hora de revisar as contas!'; }
+ document.getElementById('medal').textContent = medal;
+ document.getElementById('resultText').innerHTML = `<b>${title}</b><br><br>Você acertou <b>${score}</b> de <b>${questions.length}</b> questões.<br>Percentual: <b>${Math.round((score/questions.length)*100)}%</b>`;
+}
+
+function restartGame(){
+ clearInterval(timer);
+ document.getElementById('startScreen').classList.remove('hidden');
+ document.getElementById('gameScreen').classList.add('hidden');
+ document.getElementById('endScreen').classList.add('hidden');
+ index=0; score=0; totalTime=300;
+ updateInfo();
+ document.getElementById('bar').style.width='0%';
+}
+updateInfo();
+</script>
+</body>
+</html>
